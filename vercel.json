@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "apsis-agent-tick": {
+      "schedule": "*/15 * * * *",
+      "path": "/api/agent/tick",
+      "requestMethod": "GET"
+    }
+  }
+}

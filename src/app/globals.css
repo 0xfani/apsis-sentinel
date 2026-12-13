@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #fafafa;
+  --color-surface: #ffffff;
+  --color-hairline: #e4e4e7;
+  --color-hairline-strong: #d4d4d8;
+  --color-ink: #09090b;
+  --color-muted: #71717a;
+  --color-orbit: #16a34a;
+  --color-orbit-bg: #f0fdf4;
+  --color-drift: #d97706;
+  --color-drift-bg: #fffbeb;
+  --color-out: #dc2626;
+  --color-out-bg: #fef2f2;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  background: var(--color-canvas);
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #09090b;
+  color: #fafafa;
+}
+
+@layer utilities {
+  /* All market numbers, percentages, ATR values and timestamps use this. */
+  .tnum {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    letter-spacing: -0.01em;
+  }
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Slim, neutral scrollbars to match the terminal aesthetic. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d8 transparent;
+}
